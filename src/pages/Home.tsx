@@ -21,7 +21,8 @@ const Intro = styled.section`
     padding: 36px;
     margin-bottom: 28px;
     background-color: ${props => props.theme.color.muted};
-    border: 1px solid ${props => props.theme.color.text}22;
+    border: 0 !important;
+    outline: none;
     border-radius: 18px;
 
     h1 {
@@ -60,15 +61,25 @@ const Card = styled(Link)`
     gap: 16px;
 
     background-color: ${props => props.theme.color.muted};
-    border: 1px solid ${props => props.theme.color.text}22;
+    border: 0 !important;
+    outline: none;
     border-radius: 16px;
     text-decoration: none;
     transition: 0.2s;
 
     &:hover {
         transform: translateY(-4px);
-        border-color: ${props => props.theme.color.primary};
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border: 0 !important;
+        outline: none;
+        box-shadow: none;
+    }
+
+    &:focus,
+    &:focus-visible,
+    &:active {
+        outline: none;
+        border: 0 !important;
+        box-shadow: none;
     }
 
     svg {

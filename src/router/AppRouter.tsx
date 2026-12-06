@@ -1,4 +1,6 @@
+
 import { createBrowserRouter, type RouteObject } from "react-router";
+
 import About from "../pages/About.tsx";
 import Home from "../pages/Home.tsx";
 import MainLayout from "../layouts/MainLayout.tsx";
@@ -6,23 +8,41 @@ import LogIn from "../pages/auth/LogIn.tsx";
 import SignUp from "../pages/auth/SignUp.tsx";
 import AuthLayout from "../layouts/AuthLayout.tsx";
 
-// 지도
+type ProjectPageProps = {
+    title: string;
+};
+
+function ProjectPage({ title }: ProjectPageProps) {
+    return (
+        <main style={{ padding: "38px" }}>
+            <h1>{title}</h1>
+            <p>이 페이지는 다음 작업에서 연결할 예정입니다.</p>
+        </main>
+    );
+}
+
 const AppRouter = () => {
     const routes: RouteObject[] = [
         {
-            element: <AuthLayout />,
             path: "/auth",
+            element: <AuthLayout />,
             children: [
                 { path: "login", element: <LogIn /> },
                 { path: "signup", element: <SignUp /> },
             ],
         },
         {
-            element: <MainLayout />,
             path: "/",
+            element: <MainLayout />,
             children: [
-                { index: true, element: <Home /> }, // Home => "/"
-                { path: "about", element: <About /> }, // About => "/about"
+                { index: true, element: <Home /> },
+                { path: "about", element: <About /> },
+                { path: "todo", element: <ProjectPage title="Todo List" /> },
+                { path: "coin", element: <ProjectPage title="Coin Tracker" /> },
+                { path: "movie", element: <ProjectPage title="Movie Search" /> },
+                { path: "board", element: <ProjectPage title="Board" /> },
+                { path: "rocket", element: <ProjectPage title="Rocket App" /> },
+                { path: "books", element: <ProjectPage title="Google Books" /> },
             ],
         },
     ];
