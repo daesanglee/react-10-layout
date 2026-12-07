@@ -6,6 +6,7 @@ import Home from "../pages/Home.tsx";
 import TodoPage from "../pages/TodoPage.tsx";
 import CoinPage from "../pages/CoinPage.tsx";
 import MoviePage from "../pages/MoviePage.tsx";
+import RocketPage from "../pages/RocketPage.tsx";
 import MainLayout from "../layouts/MainLayout.tsx";
 import LogIn from "../pages/auth/LogIn.tsx";
 import SignUp from "../pages/auth/SignUp.tsx";
@@ -44,7 +45,7 @@ const AppRouter = () => {
                 { path: "coin", element: <CoinPage /> },
                 { path: "movie", element: <MoviePage /> },
                 { path: "board", element: <ProjectPage title="Board" /> },
-                { path: "rocket", element: <ProjectPage title="Rocket App" /> },
+                { path: "rocket", element: <RocketPage /> },
                 { path: "books", element: <ProjectPage title="Google Books" /> },
             ],
         },
