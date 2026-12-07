@@ -3,6 +3,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 
 import About from "../pages/About.tsx";
 import Home from "../pages/Home.tsx";
+import TodoPage from "../pages/TodoPage.tsx";
 import MainLayout from "../layouts/MainLayout.tsx";
 import LogIn from "../pages/auth/LogIn.tsx";
 import SignUp from "../pages/auth/SignUp.tsx";
@@ -37,7 +38,7 @@ const AppRouter = () => {
             children: [
                 { index: true, element: <Home /> },
                 { path: "about", element: <About /> },
-                { path: "todo", element: <ProjectPage title="Todo List" /> },
+                { path: "todo", element: <TodoPage /> },
                 { path: "coin", element: <ProjectPage title="Coin Tracker" /> },
                 { path: "movie", element: <ProjectPage title="Movie Search" /> },
                 { path: "board", element: <ProjectPage title="Board" /> },
